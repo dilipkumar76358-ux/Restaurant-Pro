@@ -11,6 +11,7 @@ import {
   PauseCircle,
   ClipboardList,
   CalendarDays,
+  BarChart3,
 } from "lucide-react";
 import type {
   AppRole,
@@ -30,9 +31,16 @@ import { AdminPromotionsManager } from "./AdminPromotionsManager";
 import { AdminSettingsManager } from "./AdminSettingsManager";
 import { AdminOrdersManager } from "./AdminOrdersManager";
 import { AdminReservationsManager } from "./AdminReservationsManager";
+import { AdminReportsCustomers } from "./AdminReportsCustomers";
 import { cn } from "@/lib/utils";
 
-type AdminTab = "orders" | "reservations" | "menu" | "promotions" | "settings";
+type AdminTab =
+  | "orders"
+  | "reservations"
+  | "menu"
+  | "promotions"
+  | "reports"
+  | "settings";
 
 interface AdminDashboardClientProps {
   restaurantId: string;
@@ -92,6 +100,7 @@ export function AdminDashboardClient({
     { id: "reservations", label: `Reservations (${pendingReservations} pending)`, icon: CalendarDays, visible: canManageOffers },
     { id: "menu", label: "Menu Management", icon: UtensilsCrossed, visible: true },
     { id: "promotions", label: "Offers, Coupons & Banners", icon: Tag, visible: canManageOffers },
+    { id: "reports", label: "Reports & Customers", icon: BarChart3, visible: canManageOffers },
     { id: "settings", label: "Restaurant Settings", icon: Settings, visible: canFullMenuEdit },
   ];
 
@@ -227,6 +236,10 @@ export function AdminDashboardClient({
           initialBanners={banners}
           canEdit={canManageOffers}
         />
+      )}
+
+      {activeTab === "reports" && canManageOffers && (
+        <AdminReportsCustomers orders={orders} />
       )}
 
       {activeTab === "settings" && canFullMenuEdit && (

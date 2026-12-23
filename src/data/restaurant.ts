@@ -32,15 +32,19 @@ export const PRIMARY_NAV_ITEMS: NavItem[] = [
 export const FOOTER_LINKS = {
   explore: [
     { label: "Home", href: "/" },
-    { label: "Menu Preview", href: "/menu" },
+    { label: "Menu", href: "/menu" },
     { label: "Our Story", href: "/#about" },
-    { label: "Visit & Contact", href: "/#contact" },
+    { label: "Contact & Directions", href: "/contact" },
+    { label: "FAQ", href: "/faq" },
   ],
   guestServices: [
-    { label: "Order Online (Demo)", href: "/order-online" },
-    { label: "Shopping Cart (Demo)", href: "/cart" },
+    { label: "Order Online", href: "/order-online" },
+    { label: "Shopping Cart", href: "/cart" },
     { label: "My Orders", href: "/orders" },
-    { label: "My Account / Sign In", href: "/account" },
     { label: "Book a Table", href: "/reservations" },
+    { label: "My Account / Sign In", href: "/account" },
+    { label: "Privacy Policy", href: "/privacy-policy" },
+    { label: "Terms & Conditions", href: "/terms" },
+    { label: "Cancellation & Refunds", href: "/refund-policy" },
   ],
 };

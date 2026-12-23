@@ -273,6 +273,14 @@ export interface RestaurantSettingsRecord {
   reservation_max_guests_per_slot?: number;
   reservation_max_party_size?: number;
   reservation_advance_days?: number;
+  zomato_url?: string;
+  swiggy_url?: string;
+  instagram_url?: string;
+  facebook_url?: string;
+  cod_enabled?: boolean;
+  min_order_inr?: number;
+  estimated_prep_minutes?: number;
+  delivery_areas_note?: string;
 }
 
 export interface TableReservationRecord {

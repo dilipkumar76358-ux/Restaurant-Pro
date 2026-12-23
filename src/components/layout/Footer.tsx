@@ -132,10 +132,10 @@ export function Footer() {
           <div className="mt-14 flex flex-col gap-3 border-t border-gold-400/20 pt-6 text-xs text-cream-200/65 sm:flex-row sm:items-center sm:justify-between">
             <p>
               &copy; {year} {RESTAURANT_INFO.name} Kurnool ({RESTAURANT_INFO.projectTitle}).
-              Sample content &amp; placeholder contact details for Phase 1.
+              All rights reserved.
             </p>
             <p>
-              Online ordering &amp; table reservations are not active yet.
+              Crafted for Kurnool dining, takeaway, and online reservations.
             </p>
           </div>
         </Container>

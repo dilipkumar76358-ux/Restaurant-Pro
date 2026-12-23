@@ -31,6 +31,14 @@ export interface StorefrontInfoPayload {
     deliveryEnabled: boolean;
     takeawayEnabled: boolean;
     deliveryFeeInr: number;
+    codEnabled: boolean;
+    minOrderInr: number;
+    estimatedPrepMinutes: number;
+    deliveryAreasNote: string;
+    zomatoUrl: string;
+    swiggyUrl: string;
+    instagramUrl: string;
+    facebookUrl: string;
     announcementText: string;
     announcementActive: boolean;
   };
@@ -48,6 +56,14 @@ const FALLBACK_SETTINGS: StorefrontInfoPayload["settings"] = {
   deliveryEnabled: true,
   takeawayEnabled: true,
   deliveryFeeInr: 40,
+  codEnabled: true,
+  minOrderInr: 0,
+  estimatedPrepMinutes: 30,
+  deliveryAreasNote: "",
+  zomatoUrl: "",
+  swiggyUrl: "",
+  instagramUrl: "",
+  facebookUrl: "",
   announcementText: "",
   announcementActive: false,
 };
@@ -255,6 +271,14 @@ export async function getStorefrontInfo(): Promise<StorefrontInfoPayload> {
             deliveryEnabled: s.delivery_enabled,
             takeawayEnabled: s.takeaway_enabled,
             deliveryFeeInr: s.delivery_fee_inr,
+            codEnabled: s.cod_enabled ?? true,
+            minOrderInr: Number(s.min_order_inr ?? 0),
+            estimatedPrepMinutes: Number(s.estimated_prep_minutes ?? 30),
+            deliveryAreasNote: s.delivery_areas_note ?? "",
+            zomatoUrl: s.zomato_url ?? "",
+            swiggyUrl: s.swiggy_url ?? "",
+            instagramUrl: s.instagram_url ?? "",
+            facebookUrl: s.facebook_url ?? "",
             announcementText: s.announcement_text,
             announcementActive: s.announcement_active,
           }

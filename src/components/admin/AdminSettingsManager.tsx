@@ -24,6 +24,14 @@ export function AdminSettingsManager({
   const [deliveryEnabled, setDeliveryEnabled] = useState(initialSettings?.delivery_enabled ?? true);
   const [takeawayEnabled, setTakeawayEnabled] = useState(initialSettings?.takeaway_enabled ?? true);
   const [deliveryFee, setDeliveryFee] = useState(String(initialSettings?.delivery_fee_inr ?? 40));
+  const [minOrder, setMinOrder] = useState(String(initialSettings?.min_order_inr ?? 0));
+  const [prepMinutes, setPrepMinutes] = useState(String(initialSettings?.estimated_prep_minutes ?? 30));
+  const [codEnabled, setCodEnabled] = useState(initialSettings?.cod_enabled ?? true);
+  const [deliveryAreasNote, setDeliveryAreasNote] = useState(initialSettings?.delivery_areas_note ?? "");
+  const [zomatoUrl, setZomatoUrl] = useState(initialSettings?.zomato_url ?? "");
+  const [swiggyUrl, setSwiggyUrl] = useState(initialSettings?.swiggy_url ?? "");
+  const [instagramUrl, setInstagramUrl] = useState(initialSettings?.instagram_url ?? "");
+  const [facebookUrl, setFacebookUrl] = useState(initialSettings?.facebook_url ?? "");
   const [announcementText, setAnnouncementText] = useState(initialSettings?.announcement_text ?? "");
   const [announcementActive, setAnnouncementActive] = useState(initialSettings?.announcement_active ?? false);
   const [saving, setSaving] = useState(false);
@@ -48,6 +56,14 @@ export function AdminSettingsManager({
           delivery_enabled: deliveryEnabled,
           takeaway_enabled: takeawayEnabled,
           delivery_fee_inr: Number(deliveryFee),
+          min_order_inr: Number(minOrder),
+          estimated_prep_minutes: Number(prepMinutes),
+          cod_enabled: codEnabled,
+          delivery_areas_note: deliveryAreasNote,
+          zomato_url: zomatoUrl,
+          swiggy_url: swiggyUrl,
+          instagram_url: instagramUrl,
+          facebook_url: facebookUrl,
           announcement_text: announcementText,
           announcement_active: announcementActive,
         }),
@@ -193,6 +209,106 @@ export function AdminSettingsManager({
             />
             Takeaway Enabled
           </label>
+          <label className="inline-flex items-center gap-2">
+            <input
+              type="checkbox"
+              disabled={!canEditSettings}
+              checked={codEnabled}
+              onChange={(e) => setCodEnabled(e.target.checked)}
+            />
+            Cash on Delivery Enabled
+          </label>
+        </div>
+        <div>
+          <label className="mb-1 block text-xs font-semibold uppercase tracking-[0.1em] text-maroon-900">
+            Minimum Order (INR)
+          </label>
+          <input
+            type="number"
+            min={0}
+            disabled={!canEditSettings}
+            value={minOrder}
+            onChange={(e) => setMinOrder(e.target.value)}
+            className="w-full rounded-lg border border-cream-300 bg-cream-100/75 px-3 py-2 text-sm disabled:opacity-60"
+          />
+        </div>
+        <div>
+          <label className="mb-1 block text-xs font-semibold uppercase tracking-[0.1em] text-maroon-900">
+            Estimated Prep Time (Minutes)
+          </label>
+          <input
+            type="number"
+            min={5}
+            max={180}
+            disabled={!canEditSettings}
+            value={prepMinutes}
+            onChange={(e) => setPrepMinutes(e.target.value)}
+            className="w-full rounded-lg border border-cream-300 bg-cream-100/75 px-3 py-2 text-sm disabled:opacity-60"
+          />
+        </div>
+        <div className="md:col-span-2">
+          <label className="mb-1 block text-xs font-semibold uppercase tracking-[0.1em] text-maroon-900">
+            Delivery Areas / Pincodes Note
+          </label>
+          <input
+            disabled={!canEditSettings}
+            value={deliveryAreasNote}
+            onChange={(e) => setDeliveryAreasNote(e.target.value)}
+            placeholder="e.g. Delivering across Kurnool 518001–518006 within 45 mins"
+            className="w-full rounded-lg border border-cream-300 bg-cream-100/75 px-3 py-2 text-sm disabled:opacity-60"
+          />
+        </div>
+        <div>
+          <label className="mb-1 block text-xs font-semibold uppercase tracking-[0.1em] text-maroon-900">
+            Official Zomato URL (Optional, https://)
+          </label>
+          <input
+            type="url"
+            disabled={!canEditSettings}
+            value={zomatoUrl}
+            onChange={(e) => setZomatoUrl(e.target.value)}
+            placeholder="https://www.zomato.com/..."
+            className="w-full rounded-lg border border-cream-300 bg-cream-100/75 px-3 py-2 text-sm disabled:opacity-60"
+          />
+        </div>
+        <div>
+          <label className="mb-1 block text-xs font-semibold uppercase tracking-[0.1em] text-maroon-900">
+            Official Swiggy URL (Optional, https://)
+          </label>
+          <input
+            type="url"
+            disabled={!canEditSettings}
+            value={swiggyUrl}
+            onChange={(e) => setSwiggyUrl(e.target.value)}
+            placeholder="https://www.swiggy.com/..."
+            className="w-full rounded-lg border border-cream-300 bg-cream-100/75 px-3 py-2 text-sm disabled:opacity-60"
+          />
+        </div>
+        <div>
+          <label className="mb-1 block text-xs font-semibold uppercase tracking-[0.1em] text-maroon-900">
+            Instagram URL (Optional, https://)
+          </label>
+          <input
+            type="url"
+            disabled={!canEditSettings}
+            value={instagramUrl}
+            onChange={(e) => setInstagramUrl(e.target.value)}
+            placeholder="https://instagram.com/..."
+            className="w-full rounded-lg border border-cream-300 bg-cream-100/75 px-3 py-2 text-sm disabled:opacity-60"
+          />
+        </div>
+        <div>
+          <label className="mb-1 block text-xs font-semibold uppercase tracking-[0.1em] text-maroon-900">
+            Facebook URL (Optional, https://)
+          </label>
+          <input
+            type="url"
+            disabled={!canEditSettings}
+            value={facebookUrl}
+            onChange={(e) => setFacebookUrl(e.target.value)}
+            placeholder="https://facebook.com/..."
+            className="w-full rounded-lg border border-cream-300 bg-cream-100/75 px-3 py-2 text-sm disabled:opacity-60"
+          />
         </div>
         <div className="md:col-span-2">
           <label className="mb-1 block text-xs font-semibold uppercase tracking-[0.1em] text-maroon-900">

@@ -85,6 +85,37 @@ export async function PATCH(request: Request) {
   if (typeof body.homepage_intro_body === "string") {
     updates.homepage_intro_body = body.homepage_intro_body.trim();
   }
+  for (const urlField of [
+    "zomato_url",
+    "swiggy_url",
+    "instagram_url",
+    "facebook_url",
+  ] as const) {
+    if (typeof body[urlField] === "string") {
+      const trimmed = (body[urlField] as string).trim();
+      if (trimmed === "" || trimmed.startsWith("https://")) {
+        updates[urlField] = trimmed.slice(0, 300);
+      }
+    }
+  }
+  if (typeof body.cod_enabled === "boolean") {
+    updates.cod_enabled = body.cod_enabled;
+  }
+  if (body.min_order_inr !== undefined) {
+    const minOrd = Number(body.min_order_inr);
+    if (Number.isFinite(minOrd) && minOrd >= 0 && minOrd <= 50000) {
+      updates.min_order_inr = Math.round(minOrd);
+    }
+  }
+  if (body.estimated_prep_minutes !== undefined) {
+    const prep = Number(body.estimated_prep_minutes);
+    if (Number.isFinite(prep) && prep >= 5 && prep <= 180) {
+      updates.estimated_prep_minutes = Math.round(prep);
+    }
+  }
+  if (typeof body.delivery_areas_note === "string") {
+    updates.delivery_areas_note = body.delivery_areas_note.trim().slice(0, 300);
+  }
 
   const { data, error } = await auth.supabase
     .from("restaurant_settings")
@@ -95,5 +126,7 @@ export async function PATCH(request: Request) {
   if (error) return NextResponse.json({ error: error.message }, { status: 400 });
   revalidatePath("/");
   revalidatePath("/menu");
+  revalidatePath("/order-online");
+  revalidatePath("/contact");
   return NextResponse.json({ settings: data });
 }
