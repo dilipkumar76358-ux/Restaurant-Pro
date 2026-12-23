@@ -38,42 +38,82 @@ export function Footer() {
               </p>
             </div>
 
-            {/* Explore links */}
+            {/* Explore links (collapsible on mobile, always visible on md+) */}
             <div className="lg:col-span-2">
-              <h3 className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-300">
-                Explore
-              </h3>
-              <ul className="mt-5 space-y-3 text-sm">
-                {FOOTER_LINKS.explore.map((item) => (
-                  <li key={item.label}>
-                    <Link
-                      href={item.href}
-                      className="text-cream-200/85 transition-colors hover:text-gold-300"
-                    >
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+              <details className="group md:hidden">
+                <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between border-b border-gold-400/25 py-2 text-xs font-semibold uppercase tracking-[0.22em] text-gold-300">
+                  <span>Explore</span>
+                  <span className="text-base transition-transform group-open:rotate-45">+</span>
+                </summary>
+                <ul className="mt-3 space-y-2.5 pb-2 text-sm">
+                  {FOOTER_LINKS.explore.map((item) => (
+                    <li key={item.label}>
+                      <Link
+                        href={item.href}
+                        className="inline-flex min-h-[36px] items-center text-cream-200/85 transition-colors hover:text-gold-300"
+                      >
+                        {item.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+              <div className="hidden md:block">
+                <h3 className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-300">
+                  Explore
+                </h3>
+                <ul className="mt-5 space-y-3 text-sm">
+                  {FOOTER_LINKS.explore.map((item) => (
+                    <li key={item.label}>
+                      <Link
+                        href={item.href}
+                        className="text-cream-200/85 transition-colors hover:text-gold-300"
+                      >
+                        {item.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
 
-            {/* Guest Services links */}
+            {/* Guest Services links (collapsible on mobile, always visible on md+) */}
             <div className="lg:col-span-3">
-              <h3 className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-300">
-                Services &amp; Preview
-              </h3>
-              <ul className="mt-5 space-y-3 text-sm">
-                {FOOTER_LINKS.guestServices.map((item) => (
-                  <li key={item.label}>
-                    <Link
-                      href={item.href}
-                      className="text-cream-200/85 transition-colors hover:text-gold-300"
-                    >
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+              <details className="group md:hidden">
+                <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between border-b border-gold-400/25 py-2 text-xs font-semibold uppercase tracking-[0.22em] text-gold-300">
+                  <span>Services &amp; Policies</span>
+                  <span className="text-base transition-transform group-open:rotate-45">+</span>
+                </summary>
+                <ul className="mt-3 space-y-2.5 pb-2 text-sm">
+                  {FOOTER_LINKS.guestServices.map((item) => (
+                    <li key={item.label}>
+                      <Link
+                        href={item.href}
+                        className="inline-flex min-h-[36px] items-center text-cream-200/85 transition-colors hover:text-gold-300"
+                      >
+                        {item.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+              <div className="hidden md:block">
+                <h3 className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-300">
+                  Services &amp; Policies
+                </h3>
+                <ul className="mt-5 space-y-3 text-sm">
+                  {FOOTER_LINKS.guestServices.map((item) => (
+                    <li key={item.label}>
+                      <Link
+                        href={item.href}
+                        className="text-cream-200/85 transition-colors hover:text-gold-300"
+                      >
+                        {item.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
 
             {/* Contact details (placeholder) */}

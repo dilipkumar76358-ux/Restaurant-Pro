@@ -1,6 +1,8 @@
 import Image from "next/image";
+import Link from "next/link";
 import { Flame } from "lucide-react";
 import type { MenuItem } from "@/types/restaurant";
+import { AddToCartControl } from "@/components/cart/AddToCartControl";
 import { formatCurrencyINR, cn } from "@/lib/utils";
 
 interface DishCardProps {
@@ -91,10 +93,20 @@ export function DishCard({ dish, showImage = true }: DishCardProps) {
         </p>
 
         {dish.servingNote && (
-          <p className="mt-4 border-t border-cream-200 pt-3 text-xs font-medium italic text-ink-muted/90">
+          <p className="mt-3 text-xs font-medium italic text-ink-muted/90">
             {dish.servingNote}
           </p>
         )}
+
+        <div className="mt-4 flex items-center justify-between gap-2 border-t border-cream-200 pt-4">
+          <Link
+            href="/menu"
+            className="inline-flex min-h-[40px] items-center text-xs font-semibold uppercase tracking-[0.13em] text-maroon-900 hover:text-gold-600"
+          >
+            View Details
+          </Link>
+          <AddToCartControl dish={dish} size="sm" />
+        </div>
       </div>
     </article>
   );

@@ -123,11 +123,11 @@ export function MenuFilters({
         </div>
       </div>
 
-      {/* Category pills */}
+      {/* Category pills (horizontally scrollable on mobile) */}
       <div
         role="tablist"
         aria-label="Filter menu by category"
-        className="mt-5 flex flex-wrap gap-2 border-t border-cream-200 pt-5"
+        className="mt-5 flex gap-2 overflow-x-auto border-t border-cream-200 pb-1 pt-5 sm:flex-wrap sm:overflow-visible sm:pb-0"
       >
         <button
           type="button"
@@ -135,7 +135,7 @@ export function MenuFilters({
           aria-selected={selectedCategory === "All"}
           onClick={() => onSelectCategory("All")}
           className={cn(
-            "inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold uppercase tracking-[0.13em] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500",
+            "inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold uppercase tracking-[0.13em] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500",
             selectedCategory === "All"
               ? "border-maroon-900 bg-maroon-900 text-cream-50 shadow-sm"
               : "border-cream-300 bg-cream-100/70 text-maroon-900 hover:border-gold-400 hover:bg-cream-200/70"
@@ -166,7 +166,7 @@ export function MenuFilters({
               aria-selected={isActive}
               onClick={() => onSelectCategory(category)}
               className={cn(
-                "inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold uppercase tracking-[0.13em] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500",
+                "inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold uppercase tracking-[0.13em] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500",
                 isActive
                   ? "border-maroon-900 bg-maroon-900 text-cream-50 shadow-sm"
                   : "border-cream-300 bg-cream-100/70 text-maroon-900 hover:border-gold-400 hover:bg-cream-200/70"

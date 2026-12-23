@@ -64,11 +64,8 @@ export function IntroSection() {
 
             <p className="mt-4 text-sm leading-relaxed text-ink-muted sm:text-[15px]">
               From celebratory weekend family feasts to comforting evening bowls
-              of haleem and cardamom chai, every dish on our planned menu honors
-              craft over shortcuts.{" "}
-              <em className="text-ink-muted/85">
-                (Representative copy for the Phase 1 website foundation.)
-              </em>
+              of haleem and cardamom chai, every dish honors patient
+              craftsmanship, aromatic spices, and warm Deccan hospitality.
             </p>
 
             <div className="mt-9 space-y-5 border-t border-cream-200 pt-8">
