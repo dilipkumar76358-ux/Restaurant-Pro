@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Deep Maroon palette */
+  --color-maroon-950: #24080e;
+  --color-maroon-900: #3d0e18;
+  --color-maroon-800: #561624;
+  --color-maroon-700: #6f1f30;
+  --color-maroon-600: #8a2b3f;
+  --color-maroon-100: #f3e4e7;
+
+  /* Warm Cream palette */
+  --color-cream-50: #fdfbf7;
+  --color-cream-100: #f7f1e5;
+  --color-cream-200: #ede3d0;
+  --color-cream-300: #dfd0b5;
+
+  /* Muted Gold palette */
+  --color-gold-200: #ecdab3;
+  --color-gold-300: #dfc48c;
+  --color-gold-400: #c9a45c;
+  --color-gold-500: #b08a42;
+  --color-gold-600: #8f6d2e;
+
+  /* Warm Neutrals */
+  --color-ink: #26181a;
+  --color-ink-muted: #634c4f;
+
+  /* Typography */
+  --font-serif: var(--font-cormorant-garamond), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-plus-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-cream-100);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Subtle royal lattice texture used sparingly on dark maroon panels */
+.bg-royal-pattern {
+  background-image: radial-gradient(
+      circle at 1px 1px,
+      rgba(201, 164, 92, 0.14) 1px,
+      transparent 0
+    );
+  background-size: 28px 28px;
+}
+
+/* Hairline gold selection highlight */
+::selection {
+  background-color: var(--color-maroon-800);
+  color: var(--color-cream-50);
+}
