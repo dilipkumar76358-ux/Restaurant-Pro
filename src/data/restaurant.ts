@@ -9,14 +9,14 @@ export const RESTAURANT_INFO: RestaurantInfo = {
   country: "India",
   establishedNote: "Celebrating Deccan culinary heritage",
   addressLines: [
-    "Sample Address — Main Road, Near Raj Vihar",
+    "Main Road, Near Raj Vihar (Sample Address)",
     "Kurnool, Andhra Pradesh 518001, India",
   ],
-  phoneDisplay: "+91 00000 00000 (Placeholder)",
+  phoneDisplay: "+91 85180 00000 (Sample)",
   emailDisplay: "hello@pistahouse-kurnool.example",
   hours: [
-    { days: "Monday – Thursday", hours: "12:00 PM – 10:30 PM (Sample)" },
-    { days: "Friday – Sunday", hours: "12:00 PM – 11:30 PM (Sample)" },
+    { days: "Monday – Thursday", hours: "12:00 PM – 10:30 PM" },
+    { days: "Friday – Sunday", hours: "12:00 PM – 11:30 PM" },
   ],
 };
 
@@ -37,12 +37,10 @@ export const FOOTER_LINKS = {
     { label: "Visit & Contact", href: "/#contact" },
   ],
   guestServices: [
-    { label: "Order Online", href: "/order-online" },
-    { label: "Shopping Cart", href: "/cart" },
+    { label: "Order Online (Demo)", href: "/order-online" },
+    { label: "Shopping Cart (Demo)", href: "/cart" },
     { label: "My Orders", href: "/orders" },
     { label: "My Account / Sign In", href: "/account" },
     { label: "Book a Table", href: "/reservations" },
-    { label: "Admin Dashboard", href: "/admin" },
-    { label: "Super Admin Console", href: "/super-admin" },
   ],
 };

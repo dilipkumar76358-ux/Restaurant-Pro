@@ -55,7 +55,7 @@ export default function OrderOnlinePage() {
         <div className="bg-royal-pattern absolute inset-0" aria-hidden="true" />
         <Container className="relative z-10">
           <SectionHeading
-            eyebrow="Phase 3 · Demo Ordering"
+            eyebrow="Demo Ordering Preview"
             title="Order Online"
             tone="dark"
             description="Try our working shopping cart and demo checkout flow using illustrative menu items and sample INR prices."

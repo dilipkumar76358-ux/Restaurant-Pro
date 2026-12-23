@@ -25,11 +25,7 @@ export default async function MenuPage() {
         <div className="bg-royal-pattern absolute inset-0" aria-hidden="true" />
         <Container className="relative z-10">
           <SectionHeading
-            eyebrow={
-              menu.source === "supabase"
-                ? "Live Restaurant Menu"
-                : "Demonstration Menu"
-            }
+            eyebrow="Demonstration Menu"
             title="Explore Our Menu"
             tone="dark"
             description="Search, filter by category or dietary preference, and inspect dish details across curated Deccan dining categories."
@@ -49,9 +45,9 @@ export default async function MenuPage() {
           />
         ) : menu.source === "supabase" ? (
           <PlaceholderBanner
-            badge="Live Supabase Data"
-            title="Showing Published Menu Items"
-            description="Only published and active dishes configured in the Admin Dashboard appear here. Add dishes to your cart to place an order online."
+            badge="Sample Menu Catalog"
+            title="Sample Menu, Pricing & Illustrative Photos"
+            description="This menu displays sample dishes, demonstration INR prices, and illustrative photographs managed in the restaurant catalog. Online payments are not active."
           />
         ) : (
           <PlaceholderBanner
@@ -75,9 +71,8 @@ export default async function MenuPage() {
               Ready to review your cart?
             </h3>
             <p className="mt-1 text-sm text-ink-muted">
-              {menu.source === "supabase"
-                ? "Your added items are saved locally. Proceed to your cart to choose delivery or takeaway and complete your order."
-                : "Your added items are saved locally. Demo checkout validates orders without charging payment or sending them to Pista House."}
+              Your added items are saved locally. Sample INR prices are for
+              demonstration only — no online payment is collected.
             </p>
           </div>
           <Link

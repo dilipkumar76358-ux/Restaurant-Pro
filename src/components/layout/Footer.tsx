@@ -34,7 +34,7 @@ export function Footer() {
                 timeless hospitality — thoughtfully crafted for Kurnool.
               </p>
               <p className="mt-4 inline-flex items-center rounded-full border border-gold-400/35 bg-maroon-900/70 px-3 py-1 text-[11px] font-medium tracking-wide text-gold-200">
-                {RESTAURANT_INFO.projectTitle} · Phase 1 Prototype
+                {RESTAURANT_INFO.projectTitle} · Demonstration Preview
               </p>
             </div>
 
